@@ -24,7 +24,7 @@ show_help() {
     echo "  -h        Виведення довідки"
 }
 
-# Обробка параметрів командного рядка
+# Обробка параметрів
 while getopts ":d:e:rh" opt; do
     case "$opt" in
         d)
