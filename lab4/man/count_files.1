@@ -1,0 +1,45 @@
+.TH COUNT_FILES 1 "December 2026" "count-files 1.0" "User Commands"
+.SH NAME
+count_files \- analyze files in a directory
+.SH SYNOPSIS
+.B count_files
+[\fB\-d\fR directory]
+[\fB\-e\fR extension]
+[\fB\-r\fR]
+[\fB\-h\fR]
+.SH DESCRIPTION
+.B count_files
+is a Bash script that analyzes files in a specified directory.
+It counts regular files and calculates their total size.
+.SH OPTIONS
+.TP
+.BR \-d " directory"
+Specify the directory to analyze. Default is the current directory.
+.TP
+.BR \-e " extension"
+Filter files by extension. For example, conf or txt.
+.TP
+.B \-r
+Enable recursive search through subdirectories.
+.TP
+.B \-h
+Display help information.
+.SH EXAMPLES
+.TP
+.B count_files -d /etc
+Count files in /etc.
+.TP
+.B count_files -d /etc -e conf
+Count files with the .conf extension.
+.TP
+.B count_files -d /var/log -r
+Recursively count files in /var/log.
+.TP
+.B count_files -d /home -e txt -r
+Recursively count text files in /home.
+.SH AUTHOR
+Your Name
+.SH SEE ALSO
+.BR find (1),
+.BR bash (1),
+.BR stat (1)
