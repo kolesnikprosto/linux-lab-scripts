@@ -65,7 +65,6 @@ pipeline {
                     cp lab6/config/count-files.conf build/config/
                     cd build
                     dpkg-buildpackage -us -uc -b
-                    cp ../*.deb "$WORKSPACE/"
                 '''
             }
         }
