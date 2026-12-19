@@ -1,0 +1,73 @@
+services:
+  jenkins-master:
+    build: ./jenkins/jenkins-master
+    container_name: jenkins-master
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - ./jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+    networks:
+      - jenkins-net
+
+  jenkins-agent:
+    build: ./jenkins/jenkins-agent
+    container_name: jenkins-agent
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-1
+      - JENKINS_SECRET=acd8323f6541d8051edd9a1e92a453bd007b7584288cfa2ba6345abf36537e52
+      - JENKINS_WEB_SOCKET=true
+      - JENKINS_AGENT_WORKDIR=/home/jenkins/agent
+    networks:
+      - jenkins-net
+
+  python-agent:
+    build: ./jenkins/python-agent
+    container_name: jenkins-python-agent
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=python-agent
+      - JENKINS_SECRET=01282c706503d512af19f8f7f0e92ec0c527e44ca8cb6a8903999007402ef427
+      - JENKINS_WEB_SOCKET=true
+      - JENKINS_AGENT_WORKDIR=/home/jenkins/agent
+    networks:
+      - jenkins-net
+
+  node-agent:
+    build: ./jenkins/node-agent
+    container_name: jenkins-node-agent
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=node-agent
+      - JENKINS_SECRET=cb65769198b947f9ae07d55dd2ba5aa5481d1293c8453cc85bfcbf0cdd4b4c97
+      - JENKINS_WEB_SOCKET=true
+      - JENKINS_AGENT_WORKDIR=/home/jenkins/agent
+    networks:
+      - jenkins-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: jenkins-nginx
+    depends_on:
+      - jenkins-master
+    ports:
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    networks:
+      - jenkins-net
+
+networks:
+  jenkins-net:
+    driver: bridge
