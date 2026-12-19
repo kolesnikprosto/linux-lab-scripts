@@ -1,0 +1,14 @@
+Source: count-files
+Section: utils
+Priority: optional
+Maintainer: vboxuser <kolesnik.prosto@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/kolesnikprosto/linux-lab-scripts
+
+Package: count-files
+Architecture: all
+Depends: ${misc:Depends}, bash, coreutils, findutils
+Description: Bash utility for counting files
+ Utility for counting regular files in directories.
+ Supports extension filtering and recursive search.

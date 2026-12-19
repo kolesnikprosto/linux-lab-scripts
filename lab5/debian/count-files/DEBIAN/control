@@ -1,0 +1,12 @@
+Package: count-files
+Version: 1.0.1
+Architecture: all
+Maintainer: vboxuser <kolesnik.prosto@gmail.com>
+Installed-Size: 19
+Depends: bash, coreutils, findutils
+Section: utils
+Priority: optional
+Homepage: https://github.com/kolesnikprosto/linux-lab-scripts
+Description: Bash utility for counting files
+ Utility for counting regular files in directories.
+ Supports extension filtering and recursive search.
