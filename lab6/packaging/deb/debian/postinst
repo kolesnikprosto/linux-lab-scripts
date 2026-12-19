@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+
+echo "count-files installed successfully!"
+echo "Run 'count_files -h' to see available options."
+
+exit 0
