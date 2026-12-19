@@ -106,15 +106,15 @@ pipeline {
     }
 
     post {
+        always {
+            archiveArtifacts artifacts: '*.rpm, *.deb', allowEmptyArchive: true
+            deleteDir()
+        }
         success {
-            archiveArtifacts artifacts: '*.rpm, *.deb'
             echo 'Build completed successfully!'
         }
         failure {
             echo 'Build failed!'
-        }
-        always {
-            deleteDir()
         }
     }
 }
