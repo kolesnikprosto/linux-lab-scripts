@@ -20,7 +20,7 @@ pipeline {
                 sh '''
                     chmod +x count_files.sh
                     bash -n count_files.sh
-                    ./count_files.sh
+                    bash ./count_files.sh
                 '''
             }
         }
@@ -111,7 +111,7 @@ pipeline {
             echo 'Build failed!'
         }
         always {
-            cleanWs()
+            deleteDir()
         }
     }
 }
