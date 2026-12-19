@@ -141,25 +141,14 @@ sudo apt install count-files
 
 ## Скріншоти виконання роботи
 
-### Створення та налаштування Launchpad PPA
+<img width="1280" height="653" alt="image_fccf04e2fde16dfc" src="https://github.com/user-attachments/assets/69c9eef3-161a-42b2-93ac-e42c3e5c3bf7" />
 
-<!-- Додати скриншот створеного PPA -->
+<img width="1280" height="738" alt="image_28d66f8732ae175b" src="https://github.com/user-attachments/assets/5e703803-97d0-48a1-b1ea-72550aedf3e7" />
 
-### Підтвердження GPG-ключа
+<img width="1280" height="576" alt="image_fa6f7d40b9436163" src="https://github.com/user-attachments/assets/0871a2c8-a2fe-49f1-b34c-454f22d40f03" />
 
-<!-- Додати скриншот підтвердженого ключа -->
+<img width="642" height="543" alt="image_92226bd2b1ba03f2" src="https://github.com/user-attachments/assets/df0fb44e-dfcf-4be5-8283-2a790d7c2144" />
 
-### Завантаження пакета в PPA
-
-<!-- Додати скриншот успішного завантаження -->
-
-### Результат збирання на Launchpad
-
-<!-- Додати скриншот Successfully built -->
-
-### Опублікований пакет
-
-<!-- Додати скриншот Published -->
 
 ## Висновок
 
