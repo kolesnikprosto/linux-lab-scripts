@@ -17,7 +17,8 @@ COUNT_ONLY=false
 
 # Завантаження конфігурації
 if [[ -f "$CONFIG_FILE" ]]; then
-    source "$CONFIG_FILE"
+    # shellcheck disable=SC1090
+	source "$CONFIG_FILE"
 fi
 
 # Функція виведення довідки
