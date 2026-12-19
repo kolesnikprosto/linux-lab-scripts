@@ -28,6 +28,7 @@ pipeline {
         stage('Build RPM') {
             agent {
                 docker {
+                    label 'agent-1'
                     image 'fedora:latest'
                     args '-u root'
                 }
@@ -47,6 +48,7 @@ pipeline {
         stage('Build DEB') {
             agent {
                 docker {
+                    label 'agent-1'
                     image 'ubuntu:latest'
                     args '-u root'
                 }
@@ -70,6 +72,7 @@ pipeline {
         stage('Test RPM Installation') {
             agent {
                 docker {
+                    label 'agent-1'
                     image 'oraclelinux:8'
                     args '-u root'
                 }
@@ -87,6 +90,7 @@ pipeline {
         stage('Test DEB Installation') {
             agent {
                 docker {
+                    label 'agent-1'
                     image 'ubuntu:latest'
                     args '-u root'
                 }
